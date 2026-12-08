@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "==> bun install"
+time bun install --frozen-lockfile
+
+# The site build output (public/) is gitignored; agents need it for analysis.
+echo "==> bun run build"
+time bun run build
