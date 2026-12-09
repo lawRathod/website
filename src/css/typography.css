@@ -1,30 +1,27 @@
 :root {
-	--text-scale: 1;
-
-	--text-xs: clamp(0.7rem, 0.65rem + 0.25vw, 0.75rem);
-	--text-sm: clamp(0.8rem, 0.75rem + 0.25vw, 0.875rem);
-	--text-base: clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
-	--text-lg: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
-	--text-xl: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);
-	--text-2xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
-	--text-3xl: clamp(1.5rem, 1.25rem + 1.25vw, 1.875rem);
-	--text-4xl: clamp(1.875rem, 1.5rem + 1.875vw, 2.5rem);
-	--text-5xl: clamp(2.25rem, 1.75rem + 2.5vw, 3.25rem);
-	--text-6xl: clamp(2.75rem, 2rem + 3.75vw, 4.5rem);
+	--text-xs: 0.8125rem;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-lg: 1.0625rem;
+	--text-xl: 1.1875rem;
+	--text-2xl: clamp(1.375rem, 1.25rem + 0.5vw, 1.5rem);
+	--text-3xl: clamp(1.625rem, 1.4rem + 0.9vw, 1.875rem);
+	--text-4xl: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+	--text-5xl: clamp(2.5rem, 1.8rem + 2.8vw, 3.75rem);
+	--text-6xl: clamp(3rem, 2rem + 4vw, 4.75rem);
 }
 
 body {
+	font-family: var(--font-sans);
 	font-size: var(--text-lg);
+	font-optical-sizing: auto;
 	line-height: 1.7;
 	color: var(--color);
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	font-feature-settings: "liga", "tnum", "case", "calt", "zero", "ss01", "locl";
-	font-variant-ligatures: contextual;
-	-webkit-overflow-scrolling: touch;
+	font-feature-settings: "kern", "liga", "calt";
 	-webkit-text-size-adjust: 100%;
-	font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
 }
 
 h1,
@@ -33,18 +30,23 @@ h3,
 h4,
 h5,
 h6 {
-	line-height: 1.25;
+	line-height: 1.2;
 	font-weight: 600;
 	color: var(--color);
-	letter-spacing: -0.02em;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
 }
 
 h1 {
 	font-size: var(--text-4xl);
+	font-weight: 650;
+	letter-spacing: -0.035em;
+	line-height: 1.1;
 }
 
 h2 {
 	font-size: var(--text-3xl);
+	letter-spacing: -0.03em;
 }
 
 h3 {
@@ -61,4 +63,15 @@ h5 {
 
 p {
 	font-size: var(--text-lg);
+	text-wrap: pretty;
+}
+
+time,
+.tabular {
+	font-variant-numeric: tabular-nums;
+}
+
+::selection {
+	background: var(--accent-subtle);
+	color: var(--color);
 }

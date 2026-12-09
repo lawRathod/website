@@ -1,13 +1,17 @@
-.not-found {
-	display: grid;
-	place-items: center;
-}
-
 .not-found h1 {
 	font-size: var(--text-6xl);
+	letter-spacing: -0.045em;
 }
 
 .not-found p {
-	font-size: var(--text-3xl);
-	text-align: center;
+	margin-top: 0.75rem;
+	font-size: var(--text-xl);
+	color: var(--color-secondary);
+}
+
+.not-found a {
+	color: var(--accent);
+	text-decoration: underline;
+	text-decoration-color: var(--accent-border);
+	text-underline-offset: 0.2em;
 }

@@ -3,6 +3,6 @@ layout: home
 title: "Scratchpad"
 ---
 
-# Hello World :)
+# I build infrastructure that has to work in production.
 
-You have found the mindspace (scratchpad) of _<ins>Prateek Rathod</ins>_. I like to share about things I am learning or unlearning. If there's an AI uprising, I will pretend to be a bot.
+I'm Prateek, a distributed systems engineer. Four years of blockchain infrastructure, backend services, and developer tooling, most recently a deterministic simulator for Go distributed systems at MPI-SWS. This is where I keep my [work](/work/), what I've [shipped](/shipped/), and notes on what I'm learning or unlearning.

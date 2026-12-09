@@ -1,0 +1,29 @@
+{
+	"name": "Prateek Rathod",
+	"tagline": "Kaiserslautern, Germany · usually smiling",
+	"lead": [
+		"Hi, I'm Prateek. I'm a distributed systems engineer who likes calm code, kind teammates, and software that keeps working when things go wrong.",
+		"Away from the keyboard I'm happiest outside: beach volleyball and lacrosse in summer, basketball all year. I was on my school team, and I will gently bring it up. I also love a train ride to a new city."
+	],
+	"now": [
+		{ "label": "Based in", "value": "Kaiserslautern, Germany" },
+		{
+			"label": "Building",
+			"value": "<a href=\"/shipped/\">GoDES</a>, a simulator that lets real Go systems fail safely so we can learn from it"
+		},
+		{
+			"label": "Reading",
+			"value": "<em>Siddhartha</em>, <em>Thinking, Fast and Slow</em>, and <em>Functional Programming in Scala</em>"
+		}
+	],
+	"happy": [
+		"Time on the court with good friends",
+		"Stepping off a train in a city I haven't seen yet",
+		"A test suite that goes green on the first run",
+		"A good book and no deadline"
+	],
+	"cta": {
+		"text": "If you'd like to collaborate, or just say hi, I'd love to hear from you.",
+		"email": "hello@prats.page"
+	}
+}

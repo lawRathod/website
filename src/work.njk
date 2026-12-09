@@ -1,0 +1,104 @@
+---
+layout: base.njk
+permalink: /work/
+title: Work
+description: "Distributed systems engineer. Ledger Live integrations, production Go services, and a deterministic simulator for Go distributed systems."
+---
+
+<div class="work">
+	<header class="work__intro">
+		<p class="work__eyebrow">{{ work.eyebrow }}</p>
+		<h1>{{ work.headline }}</h1>
+		{% for paragraph in work.lead %}
+		<p class="work__lead">{{ paragraph }}</p>
+		{% endfor %}
+
+		<dl class="work__stats">
+			{% for stat in work.stats %}
+			<div class="work__stat">
+				<dt>{{ stat.value }}</dt>
+				<dd>{{ stat.label }}</dd>
+			</div>
+			{% endfor %}
+		</dl>
+	</header>
+
+	<section class="work__section" aria-labelledby="experience">
+		<h2 class="work__heading" id="experience">Experience</h2>
+		<ol class="work__list">
+			{% for job in work.experience %}
+			<li class="work__entry">
+				<p class="work__period">
+					<span>{{ job.period }}</span>
+					{% if job.location %}<span>{{ job.location }}</span>{% endif %}
+				</p>
+				<div>
+					<h3 class="work__role">{{ job.role }}</h3>
+					<p class="work__org">{{ job.org }}</p>
+					{% if job.summary %}<p class="work__summary">{{ job.summary }}</p>{% endif %}
+					{% if job.bullets %}
+					<ul class="work__bullets">
+						{% for bullet in job.bullets %}<li>{{ bullet | safe }}</li>{% endfor %}
+					</ul>
+					{% endif %}
+					{% if job.tech %}
+					<ul class="work__tech" aria-label="Tech">
+						{% for item in job.tech %}<li>{{ item }}</li>{% endfor %}
+					</ul>
+					{% endif %}
+				</div>
+			</li>
+			{% endfor %}
+		</ol>
+	</section>
+
+	<section class="work__section" aria-labelledby="education">
+		<h2 class="work__heading" id="education">Education</h2>
+		<ol class="work__list">
+			{% for school in work.education %}
+			<li class="work__entry">
+				<p class="work__period">
+					<span>{{ school.period }}</span>
+					<span>{{ school.location }}</span>
+				</p>
+				<div>
+					<h3 class="work__role">{{ school.role }}</h3>
+					<p class="work__org">{{ school.org }}</p>
+					<p class="work__summary">{{ school.summary }}</p>
+				</div>
+			</li>
+			{% endfor %}
+		</ol>
+	</section>
+
+	<section class="work__section" aria-labelledby="recognition">
+		<h2 class="work__heading" id="recognition">Recognition</h2>
+		<ul class="work__recognition">
+			{% for item in work.recognition %}
+			<li><strong>{{ item.year }}</strong><span>{{ item.text | safe }}</span></li>
+			{% endfor %}
+		</ul>
+	</section>
+
+	<section class="work__section" aria-labelledby="toolbox">
+		<h2 class="work__heading" id="toolbox">Toolbox</h2>
+		<dl class="work__toolbox">
+			{% for row in work.toolbox %}
+			<div class="work__toolbox-row">
+				<dt>{{ row.label }}</dt>
+				<dd>{{ row.items }}</dd>
+			</div>
+			{% endfor %}
+		</dl>
+	</section>
+
+	<aside class="work__cta">
+		<h2>{{ work.cta.title }}</h2>
+		<p>{{ work.cta.text }}</p>
+		<div class="work__cta-links">
+			<a class="work__link work__link--primary" href="mailto:{{ work.cta.email }}">Get in touch</a>
+			<a class="work__link" href="/shipped/">See what I've shipped</a>
+			<a class="work__link" href="https://www.linkedin.com/in/prateekrathod" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+		</div>
+	</aside>
+</div>

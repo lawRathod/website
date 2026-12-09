@@ -2,13 +2,16 @@
 @import "variable.css";
 @import "prism-theme.css";
 @import "typography.css";
+@import "page-header.css";
 @import "post-list.css";
 @import "hero.css";
 @import "header.css";
 @import "footer.css";
 @import "post.css";
 @import "about.css";
+@import "work.css";
 @import "shipped.css";
+@import "not-found.css";
 
 .layout-wrapper {
 	display: grid;
@@ -18,26 +21,28 @@
 
 .main {
 	display: flex;
-	padding-bottom: 4rem;
 	flex-direction: column;
-	padding-left: 1rem;
-	padding-right: 1rem;
+	padding: 3.5rem 1.25rem 5rem;
 	min-width: 0;
-	max-width: 48.75rem;
+	max-width: var(--content-width);
 	margin-left: auto;
 	margin-right: auto;
 	width: 100%;
 }
 
+.main:focus {
+	outline: none;
+}
+
 .back-to-top {
 	position: fixed;
 	bottom: 2rem;
-	right: calc(50% - 48.75rem / 2 - 3rem);
+	right: calc(50% - var(--content-width) / 2 - 3.5rem);
 	width: 2.5rem;
 	height: 2.5rem;
 	border: 1px solid var(--border);
-	border-radius: var(--radius-md);
-	background-color: var(--surface);
+	border-radius: 9999px;
+	background-color: var(--background);
 	color: var(--color-secondary);
 	cursor: pointer;
 	opacity: 0;
@@ -65,4 +70,42 @@
 .back-to-top svg {
 	width: 1.125rem;
 	height: 1.125rem;
+}
+
+@media (max-width: 72rem) {
+	.back-to-top {
+		right: 1rem;
+	}
+}
+
+/* Page transitions between client-side navigations */
+.header {
+	view-transition-name: site-header;
+}
+
+@keyframes page-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes page-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+}
+
+::view-transition-old(root) {
+	animation: page-out 120ms var(--ease) both;
+}
+
+::view-transition-new(root) {
+	animation: page-in 360ms var(--ease) 40ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
 }

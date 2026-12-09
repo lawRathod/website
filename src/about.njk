@@ -1,0 +1,43 @@
+---
+layout: base.njk
+permalink: /about/
+title: About
+description: "Distributed systems engineer in Kaiserslautern. Currently building GoDES, reading good books, and happiest on a court or a train."
+---
+
+<div class="about">
+	<header class="about__hero">
+		<img src="{{ '/images/me.jpg' | url }}" alt="Photo of {{ about.name }}" class="about__image">
+		<div>
+			<h1>{{ about.name }}</h1>
+			<p class="about__meta">{{ about.tagline }}</p>
+		</div>
+	</header>
+
+	<div class="about__lead">
+		{% for paragraph in about.lead %}
+		<p>{{ paragraph | safe }}</p>
+		{% endfor %}
+	</div>
+
+	<section class="about__section" aria-labelledby="now">
+		<h2 class="about__heading" id="now">Now</h2>
+		<dl class="about__rows">
+			{% for row in about.now %}
+			<div class="about__row">
+				<dt>{{ row.label }}</dt>
+				<dd>{{ row.value | safe }}</dd>
+			</div>
+			{% endfor %}
+		</dl>
+	</section>
+
+	<section class="about__section" aria-labelledby="happy">
+		<h2 class="about__heading" id="happy">Little things that make me happy</h2>
+		<ul class="about__happy">
+			{% for item in about.happy %}<li>{{ item }}</li>{% endfor %}
+		</ul>
+	</section>
+
+	<p class="about__cta">{{ about.cta.text }} <a href="mailto:{{ about.cta.email }}">{{ about.cta.email }}</a></p>
+</div>

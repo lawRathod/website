@@ -9,12 +9,12 @@ layout: base.njk
       <time datetime="{{ page.date | htmlDateString }}">
         {{ page.date | readableDate }}
       </time>
-      <span> | </span>
+      <span aria-hidden="true">·</span>
       <span>{{ content | readingTime }} read</span>
     </div>
   </header>
 
-  <main class="post__content{% if toc %} post__content--with-toc{% endif %}">
+  <div class="post__content{% if toc %} post__content--with-toc{% endif %}">
     {% if toc %}
     {% set tocOptions = tocTags | default('["h2","h3","h4"]') %}
     {% set tocContent = content | toc('{"tags":' + tocOptions + '}') %}
@@ -28,7 +28,7 @@ layout: base.njk
     <div class="post__body">
       {{ content | safe }}
     </div>
-  </main>
+  </div>
 
   <aside class="post__aside">
     <div class="post__tags">

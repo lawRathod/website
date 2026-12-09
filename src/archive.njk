@@ -1,13 +1,21 @@
---- 
-layout: base.njk 
-permalink: /blog/ 
+---
+layout: base.njk
+permalink: /blog/
+title: Blog
+description: "Notes on distributed systems, simulation, and other things I'm learning or unlearning."
 ---
 
-<h1>All Posts</h1>
+<header class="page-header">
+	<h1>Blog</h1>
+	<p>Notes on distributed systems, simulation, and other things I'm learning or unlearning.</p>
 
-<div class="tags">
-  {% include "tags-list.njk" %}
-</div>
+	<details class="tag-filter">
+		<summary>Browse by tag <span class="tag-filter__count">{{ collections.tagList | length }}</span></summary>
+		<div class="tags">
+			{% include "tags-list.njk" %}
+		</div>
+	</details>
+</header>
 
 {% set postslist = collections.posts %}
 {% include "posts-list.njk" %}

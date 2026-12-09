@@ -1,0 +1,14 @@
+.page-header {
+	margin-bottom: 2.5rem;
+}
+
+.page-header h1 {
+	font-size: var(--text-4xl);
+}
+
+.page-header p {
+	margin-top: 0.75rem;
+	color: var(--color-secondary);
+	font-size: var(--text-xl);
+	line-height: 1.55;
+}

@@ -1,38 +1,110 @@
+.about {
+	--warm: #d97706;
+	--warm-soft: color-mix(in srgb, var(--warm) 9%, transparent);
+}
+
 .about__hero {
 	display: flex;
-	gap: 1.5rem;
 	align-items: center;
-	margin-bottom: 1.5rem;
+	gap: 1.25rem;
 }
 
-.about__eyebrow {
-	color: var(--color-secondary);
-	margin-bottom: 0.5rem;
-}
-
-.about h1 {
-	letter-spacing: -0.03em;
-	text-wrap: balance;
-}
-
-.about h2 {
-	margin-top: 2rem;
-}
-
-.about img {
-	border: 1px solid var(--border);
-	border-radius: var(--radius-lg);
-	width: 160px;
-	aspect-ratio: 4 / 5;
+.about__image {
+	flex-shrink: 0;
+	width: 6rem;
+	margin-top: 0;
+	aspect-ratio: 1;
 	object-fit: cover;
 	object-position: center 20%;
-	flex-shrink: 0;
-	box-shadow: var(--shadow-md);
+	border: 3px solid var(--background);
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--warm) 45%, transparent);
 }
 
-@media (max-width: 35.9375em) {
-	.about__hero {
-		flex-direction: column;
-		align-items: flex-start;
+.about__meta {
+	margin-top: 0.375rem;
+	font-size: var(--text-base);
+	color: var(--color-muted);
+}
+
+.about__lead {
+	margin-top: 2.5rem;
+}
+
+.about__lead p {
+	font-size: var(--text-xl);
+	line-height: 1.65;
+	color: var(--color-secondary);
+}
+
+.about__section {
+	margin-top: 3.5rem;
+}
+
+.about__heading {
+	margin-top: 0;
+	margin-bottom: 0.5rem;
+	font-size: var(--text-sm);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.about__rows {
+	border-top: 1px solid var(--border);
+}
+
+.about__row {
+	display: grid;
+	grid-template-columns: 9rem minmax(0, 1fr);
+	gap: 0.25rem 1.5rem;
+	padding: 1rem 0;
+	border-bottom: 1px solid var(--border);
+}
+
+.about__row dt {
+	padding-top: 0.15rem;
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+.about__row dd {
+	font-size: var(--text-base);
+	color: var(--color-secondary);
+}
+
+.about__row em {
+	font-style: normal;
+	color: var(--color);
+}
+
+.about__happy {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75rem;
+	list-style: none;
+	margin-top: 1rem;
+}
+
+.about__happy li {
+	padding: 1rem 1.125rem;
+	border-radius: var(--radius-lg);
+	background: var(--warm-soft);
+	font-size: var(--text-base);
+	line-height: 1.5;
+	color: var(--color);
+}
+
+.about__cta {
+	margin-top: 3rem;
+	font-size: var(--text-lg);
+	color: var(--color-secondary);
+}
+
+@media (max-width: 40rem) {
+	.about__row,
+	.about__happy {
+		grid-template-columns: 1fr;
 	}
 }

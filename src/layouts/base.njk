@@ -8,17 +8,11 @@
 
     {% bundledcss %}
 
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <title>
-      {{  title  | escape }}
-      {% if title %}
-      | {{ site.name }}
-      {% else %}
-      {{ site.name }}
-      {% endif %}
-    </title>
+    <title>{% if title and page.url != "/" %}{{ site.name }} &gt; {{ title | escape }}{% else %}{{ site.name }}{% endif %}</title>
 
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="256x256" href="/images/favicon.png">
@@ -62,30 +56,18 @@
 
       <header class="header">
         <div class="header__content">
-          <h1 class="site-title">
-            <a href={{ "/" | url }}>
-              {{site.name}}
-            </a>
-          </h1>
+          <a class="site-title" href="{{ '/' | url }}" aria-label="{{ site.name }}, home">
+            <span class="site-title__mark" aria-hidden="true">pr<span class="site-title__cursor"></span></span>
+            <span class="site-title__name">{{ site.author.name }}</span>
+          </a>
 
           <div class="header__actions">
             {% if site.headerLinks %}
             <nav class="nav">
               <ul class="nav__list">
                 {% for item in site.headerLinks %}
-                {% set currentAttribute = '' %}
-                {% set externalAttribute = '' %}
-
-                {% if item.external %}
-                {% set externalAttribute = 'target="_blank" rel="noopener noreferrer"' %}
-                {% endif %}
-
-                {% if page.url == item.url %}
-                {% set currentAttribute = 'aria-current="page"' %}
-                {% endif %}
-
                 <li class="nav-item">
-                  <a href="{{ item.url | url }}" {{ currentAttribute | safe }} {{ externalAttribute | safe }}>{{ item.text }}</a>
+                  <a href="{{ item.url | url }}" data-match="{{ (item.match or [item.url]) | join(' ') }}" {% if page.url | isCurrent(item) %}aria-current="page"{% endif %}>{{ item.text }}</a>
                 </li>
                 {% endfor %}
               </ul>
@@ -113,14 +95,14 @@
         </div>
       </header>
 
-      <main class="main">
+      <main class="main" tabindex="-1">
         {{ content | safe }}
       </main>
 
       <footer class="footer">
         <div class="footer__content">
 
-          <ul class="hero__social-links">
+          <ul class="footer__links">
             {% if site.socialLinks %}
             {% for item in site.socialLinks %}
             {% set externalAttribute = '' %}
@@ -153,15 +135,12 @@
 
           {% if site.showFooterAttribution %}
           <p class="footer__attribution">
-            Using
-            <a href="https://github.com/yinkakun/eleventy-duo" target="_blank" rel="noopener">Yinka's</a> ❤️
-            <a href="https://www.11ty.dev" target="_blank" rel="noopener">11ty</a> magic
+            Built with
+            <a href="https://www.11ty.dev" target="_blank" rel="noopener">Eleventy</a>
           </p>
           {% endif %}
 
         </div>
-    </div>
-
     </footer>
 
     <button class="back-to-top" aria-label="Back to top">

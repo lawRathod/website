@@ -126,6 +126,10 @@ export default function (eleventyConfig) {
 		return [...tagSet];
 	});
 
+	eleventyConfig.addFilter("isCurrent", (pageUrl, item) =>
+		(item.match || [item.url]).some((prefix) => pageUrl.startsWith(prefix)),
+	);
+
 	eleventyConfig.addFilter("pageTags", (tags) => {
 		const generalTags = ["all", "nav", "post", "posts"];
 

@@ -1,6 +1,6 @@
 {
 	"name": "prats.page",
-	"description": "No Description",
+	"description": "Prateek Rathod: distributed systems engineer. Work, shipped projects, and notes on what I'm learning.",
 	"url": "https://prats.page",
 	"author": {
 		"name": "Prateek Rathod",
@@ -11,18 +11,24 @@
 	"defaultSocialImage": "/images/default-social-image.webp",
 	"headerLinks": [
 		{
-			"text": "Blog",
-			"url": "/blog",
+			"text": "Work",
+			"url": "/work/",
 			"external": false
 		},
 		{
 			"text": "Shipped",
-			"url": "/shipped",
+			"url": "/shipped/",
+			"external": false
+		},
+		{
+			"text": "Blog",
+			"url": "/blog/",
+			"match": ["/blog/", "/posts/", "/tags/"],
 			"external": false
 		},
 		{
 			"text": "About",
-			"url": "/about",
+			"url": "/about/",
 			"external": false
 		}
 	],
@@ -30,6 +36,11 @@
 		{
 			"text": "GitHub",
 			"url": "https://github.com/lawRathod",
+			"external": true
+		},
+		{
+			"text": "LinkedIn",
+			"url": "https://www.linkedin.com/in/prateekrathod",
 			"external": true
 		},
 		{

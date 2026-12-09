@@ -1,0 +1,140 @@
+{
+	"eyebrow": "Work",
+	"headline": "I build infrastructure that has to work in production.",
+	"lead": [
+		"I'm a distributed systems engineer with four years of experience building blockchain infrastructure, backend services, and developer tooling. I've led five Ledger Live chain integrations from prototype to rollout, shipped production Go services, and worked across engineering and product on Kunobi, a Kubernetes GitOps tool.",
+		"Most recently, I built GoDES, a deterministic simulator for Go distributed systems, during a research internship at MPI-SWS."
+	],
+	"stats": [
+		{
+			"value": "4+ years",
+			"label": "shipping production systems"
+		},
+		{
+			"value": "5",
+			"label": "chains integrated into Ledger Live"
+		},
+		{
+			"value": "2",
+			"label": "products: Ledger Live and Kunobi"
+		}
+	],
+	"experience": [
+		{
+			"role": "Research Intern",
+			"org": "Max Planck Institute for Software Systems (MPI-SWS)",
+			"period": "Jul 2026 – Nov 2026",
+			"location": "Kaiserslautern, Germany",
+			"summary": "Built GoDES, a deterministic simulator for real Go distributed systems, with Prof. Rupak Majumdar, and used it to reproduce metastable failures.",
+			"bullets": [
+				"Designed GoDES, which runs production Go systems (Temporal, etcd, <code>hashicorp/raft</code>, NATS) in a virtual-time bubble with an intercepted network and fault injection.",
+				"Reproduced a timeout-waste latch in Temporal where goodput stayed at 0–5% of a matched control after a temporary slowdown.",
+				"Showed that etcd's space quota applies to the allocated file, not live data: successful writes alone grew it to 58.5x the live data size and made members refuse writes."
+			],
+			"tech": [
+				"Go",
+				"Deterministic simulation",
+				"Temporal",
+				"etcd",
+				"Kubernetes"
+			]
+		},
+		{
+			"role": "Software Engineer",
+			"org": "Zondax GmbH",
+			"period": "Nov 2021 – Feb 2026",
+			"location": "Germany, remote",
+			"summary": "Owned Ledger Live chain integrations end to end and led product research and content for Kunobi.",
+			"bullets": [
+				"Delivered five Ledger Live integrations (Internet Computer, Filecoin, Stacks, Mina, Kadena) across React/Electron desktop and React Native mobile.",
+				"Shipped <code>@zondax/ledger-live-icp</code>, a security-first ICP signing bridge for Node.js, the browser, and React Native, plus full ICP staking on mobile.",
+				"Migrated a Python block-explorer proof of concept to a production Go service with ABI decoding and a multi-network mempool explorer."
+			],
+			"tech": ["Go", "TypeScript", "React Native", "Kubernetes"]
+		},
+		{
+			"role": "SDE Intern",
+			"org": "Zondax GmbH",
+			"period": "Feb 2021 – Nov 2021",
+			"location": "India, remote",
+			"summary": "Built CD pipelines, preview environments, and internal tooling on Kubernetes."
+		},
+		{
+			"role": "Founding Engineer",
+			"org": "Tioha Labs",
+			"period": "Apr 2021 – Feb 2022",
+			"location": "India, remote",
+			"summary": "Founding engineer on a virtual distributed queueing platform, piloted with hospitals and restaurants but built to be generic.",
+			"bullets": [
+				"Wrote performant, distributed, modular microservices for scheduling and notifications.",
+				"Moved proofs of concept to GCP and led the JavaScript-to-TypeScript migration, testing, code review, and CI/CD practices."
+			],
+			"tech": ["Node.js", "TypeScript", "GCP", "Microservices"]
+		},
+		{
+			"role": "Blockchain Developer",
+			"org": "ZüsNetwork",
+			"period": "Aug 2022 – Oct 2022",
+			"summary": "Core node and public API work for a decentralized storage network.",
+			"location": "India, remote",
+			"bullets": [
+				"Developed core node functionality and refined the public node APIs used by end-user applications.",
+				"Shipped features across the core, CLI, and SDK repositories, and started GDPR-oriented improvements."
+			],
+			"tech": ["Go", "Blockchain", "APIs"]
+		}
+	],
+	"education": [
+		{
+			"role": "M.S. Computer Science",
+			"org": "RPTU Kaiserslautern-Landau",
+			"period": "Oct 2023 – present",
+			"location": "Kaiserslautern",
+			"summary": "Distributed systems, security, and machine learning."
+		},
+		{
+			"role": "B.Tech (Hons.) Computer Science",
+			"org": "Lovely Professional University",
+			"period": "Aug 2018 – Jul 2022",
+			"location": "Jalandhar, India",
+			"summary": "GPA 8.7/10."
+		}
+	],
+	"recognition": [
+		{
+			"year": "2022",
+			"text": "<strong>ETHIndia</strong> · Judge and mentor, FEVM track"
+		},
+		{
+			"year": "2021",
+			"text": "<strong>GitHub Bug Bounty</strong> · GraphQL API report"
+		},
+		{
+			"year": "2019",
+			"text": "<strong>UNTIL Reboot the Earth</strong> · Finalist, United Nations hackathon"
+		}
+	],
+	"toolbox": [
+		{
+			"label": "Languages",
+			"items": "Go, TypeScript, Python, Elixir, SQL, C++"
+		},
+		{
+			"label": "Infrastructure",
+			"items": "Kubernetes, Docker, gRPC, GitHub Actions, Prometheus, GCP, AWS"
+		},
+		{
+			"label": "Blockchain",
+			"items": "Internet Computer, EVM, IPFS, Filecoin"
+		},
+		{
+			"label": "Frontend",
+			"items": "React, React Native, Next.js"
+		}
+	],
+	"cta": {
+		"title": "Hiring or building something in this space?",
+		"text": "I'm open to conversations about distributed systems, infrastructure, and developer tooling.",
+		"email": "hello@prats.page"
+	}
+}
