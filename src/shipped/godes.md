@@ -4,5 +4,7 @@ description: "A deterministic discrete-event simulator that runs real Go distrib
 date: 2026-11-01
 stack: ["Go", "Deterministic simulation", "Fault injection", "Kubernetes"]
 status: "past"
+github: "https://github.com/lawRathod/GoDES"
+web: "https://lawrathod.github.io/GoDES/"
 blog: "/posts/understanding-des"
 ---
