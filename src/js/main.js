@@ -17,6 +17,39 @@
 	});
 })();
 
+// Favicon dot that follows the header cursor's current colour
+(() => {
+	const cursor = document.querySelector(".site-title__cursor");
+	if (!cursor) return;
+
+	const canvas = document.createElement("canvas");
+	canvas.width = canvas.height = 64;
+	const ctx = canvas.getContext("2d");
+	const icon = document.createElement("link");
+	icon.rel = "icon";
+	icon.type = "image/png";
+	let last = "";
+
+	const sync = () => {
+		const color = getComputedStyle(cursor).backgroundColor;
+		if (color === last) return;
+		last = color;
+		ctx.clearRect(0, 0, 64, 64);
+		ctx.fillStyle = color;
+		ctx.beginPath();
+		ctx.arc(32, 32, 28, 0, Math.PI * 2);
+		ctx.fill();
+		icon.href = canvas.toDataURL("image/png");
+	};
+
+	sync();
+	for (const link of document.querySelectorAll('link[rel="icon"]')) {
+		link.remove();
+	}
+	document.head.append(icon);
+	setInterval(sync, 250);
+})();
+
 (() => {
 	const backToTop = document.querySelector(".back-to-top");
 
