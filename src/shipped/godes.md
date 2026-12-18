@@ -5,6 +5,6 @@ date: 2026-11-01
 stack: ["Go", "Deterministic simulation", "Fault injection", "Kubernetes"]
 status: "past"
 github: "https://github.com/lawRathod/GoDES"
-web: "https://lawrathod.github.io/GoDES/"
+docs: "https://lawrathod.github.io/GoDES/"
 blog: "/posts/understanding-des"
 ---

@@ -45,9 +45,10 @@ description: "Things I've built and released, from recent experiments to past pr
 						{% for item in project.data.stack %}<li>{{ item }}</li>{% endfor %}
 					</ul>
 					{% endif %}
-					{% if project.data.github or project.data.blog or project.data.web %}
+					{% if project.data.github or project.data.blog or project.data.web or project.data.docs %}
 					<div class="shipped-item__links">
 						{% if project.data.web %}<a href="{{ project.data.web }}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>{% endif %}
+						{% if project.data.docs %}<a href="{{ project.data.docs }}" target="_blank" rel="noopener noreferrer">Docs ↗</a>{% endif %}
 						{% if project.data.github %}<a href="{{ project.data.github }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %}
 						{% if project.data.blog %}<a href="{{ project.data.blog | url }}">Write-up</a>{% endif %}
 					</div>
