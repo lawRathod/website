@@ -1,0 +1,32 @@
+---
+layout: base.njk
+permalink: /scratch/
+title: Scratch
+description: "Small apps I've put online at prats.page that you can open and use right now."
+---
+
+<div class="scratch">
+	<header class="page-header">
+		<h1>Scratch</h1>
+		<p>Small apps that live on prats.page. Open one and try it.</p>
+	</header>
+
+	<ul class="scratch-list">
+		{% for project in collections.shipped | reverse %}
+		{% if project.data.web and ".prats.page" in project.data.web %}
+		<li class="scratch-app">
+			<a class="scratch-app__title" href="{{ project.data.web }}" target="_blank" rel="noopener noreferrer">
+				{{ project.data.title }}
+				{% if project.data.status == "in-progress" %}<span class="scratch-app__badge">wip</span>{% endif %}
+			</a>
+			<a class="scratch-app__url" href="{{ project.data.web }}" target="_blank" rel="noopener noreferrer">{{ project.data.web | replace("https://", "") }} ↗</a>
+			<span class="scratch-app__description">{{ project.data.description }}</span>
+			<span class="scratch-app__links">
+				{% if project.data.github %}<a href="{{ project.data.github }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %}
+				{% if project.data.blog %}<a href="{{ project.data.blog | url }}">Write-up</a>{% endif %}
+			</span>
+		</li>
+		{% endif %}
+		{% endfor %}
+	</ul>
+</div>

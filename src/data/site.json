@@ -21,6 +21,11 @@
 			"external": false
 		},
 		{
+			"text": "Scratch",
+			"url": "/scratch/",
+			"external": false
+		},
+		{
 			"text": "Blog",
 			"url": "/blog/",
 			"match": ["/blog/", "/posts/", "/tags/"],
